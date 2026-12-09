@@ -11,7 +11,7 @@ _Si estás viendo esto en Cursor, haz clic derecho en el nombre del archivo en e
 Por favor clona este repositorio:
 
 ```bash
-git clone https://github.com/ed-donner/cyber.git
+git clone https://github.com/joanby/cyber.git
 ```
 
 Luego, ábrelo como un proyecto en Cursor; después ve al directorio week3 y comienza con la guía "day1.part0" - haz clic derecho y selecciona "Open Preview".
@@ -20,4 +20,4 @@ Luego, ábrelo como un proyecto en Cursor; después ve al directorio week3 y com
 
 - Por favor, entrega tus community_contributions, incluyendo enlaces a tus repositorios, en la carpeta community_contributions del repositorio de producción
 - Haz git pull regularmente para obtener el código más actualizado
-- Escribe en Udemy o por correo (ed@edwarddonner.com) si puedo ayudarte
+- Escribe en Frogames Formación o por correo (juangabriel@frogames.es) si puedo ayudarte

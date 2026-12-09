@@ -23,7 +23,7 @@ El **Cybersecurity Analyzer** es una aplicación web potenciada por IA que anali
 Si aún no has clonado el repositorio, hazlo ahora:
 
 ```bash
-git clone https://github.com/ed-donner/cyber.git
+git clone https://github.com/joanby/cyber.git
 ```
 
 ### Abrir en Cursor

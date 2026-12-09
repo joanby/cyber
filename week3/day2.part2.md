@@ -4,7 +4,7 @@ Esta guía desplegará el Cybersecurity Analyzer en Google Cloud Run usando Terr
 
 ## Prerrequisitos
 
-✅ Completa primero la [Guía de configuración de GCP](./setup_gcp.md)
+✅ Completa primero la [Guía de configuración de GCP](./day2.part1.md)
 ✅ Terraform CLI instalado (cubierto en módulos previos del curso)
 ✅ Docker ejecutándose localmente
 ✅ Archivo `.env` en la raíz del proyecto con tus claves API

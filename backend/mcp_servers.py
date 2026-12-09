@@ -19,9 +19,12 @@ def get_semgrep_server_params() -> Dict[str, Any]:
     return {
         "command": "uvx",
         "args": [
+            "--python", "3.12",  # La misma versión de Python que el proyecto y la imagen Docker
             "--with", "mcp==1.12.2", 
+            "--with", "pydantic<2.14",  # pydantic 2.14 rompe mcp 1.12.2 (ImportError: eval_type_backport)
+            "--with", "setuptools<81",  # semgrep 1.135 necesita pkg_resources, que setuptools 81 ya no trae
             "--quiet",  # Reduce el ruido de salida de uvx
-            "semgrep-mcp"
+            "semgrep-mcp==0.8.1"  # La 0.9.0 ya solo trae un aviso de deprecación, sin semgrep_scan
         ],
         "env": env,
     }
