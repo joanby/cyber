@@ -1,5 +1,7 @@
 # Cyber-Security Agent
 
+> **Actualización 2026.** Si empiezas el curso hoy, usa la rama [`update-2026`](https://github.com/joanby/cyber/tree/update-2026): tiene el código al día para que funcione con las versiones actuales. Qué se ha cambiado y por qué está en su [`CAMBIOS-2026.md`](https://github.com/joanby/cyber/blob/update-2026/CAMBIOS-2026.md). Para usarla: `git clone -b update-2026 https://github.com/joanby/cyber.git` (o `git checkout update-2026` si ya lo tienes clonado).
+
 ## Un Analizador de Código a través del servidor Semgrep MCP para Azure y GCP
 
 ![Imagen del curso](assets/cyber.png)
