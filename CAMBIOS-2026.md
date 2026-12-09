@@ -47,9 +47,20 @@ El resto del código (el filtro `semgrep_scan`, el prompt, el servidor) no cambi
 - `README.md`: «Escribe en Udemy o por correo (ed@…)» pasa a «Escribe en Frogames Formación o por correo (juangabriel@frogames.es)».
 - `week3/day2.part2.md`: el enlace a la guía de configuración de GCP apuntaba a `setup_gcp.md`, que no existe; ahora apunta a `day2.part1.md`.
 
+## 3. `gpt-4.1-mini` se apaga el 14 de enero de 2027 (9 de diciembre de 2026)
+
+**Qué pasaba.** Según la tabla «Upcoming deprecations» de la [página de retiradas de OpenAI](https://developers.openai.com/api/docs/deprecations), consultada el 9 de diciembre de 2026, `gpt-4.1-mini` se apaga el **14 de enero de 2027** y su sustituto recomendado es `gpt-6-luna`. A partir de esa fecha, el agente del analizador falla en cada análisis.
+
+**Qué cambia.** `backend/server.py`: `model="gpt-4.1-mini"` → `model="gpt-6-luna"`. También `airline.py` (`MODEL = "gpt-6-luna"`), aunque en el curso solo es el código de ejemplo que se sube para analizar.
+
+`gpt-6-luna` es un modelo de razonamiento. Según [su ficha](https://developers.openai.com/api/docs/models/gpt-6-luna), por Chat Completions solo admite *function calling* con `reasoning_effort` en `none`, pero el Agents SDK va por la Responses API, que admite herramientas y *structured outputs* con este modelo. En `openai-agents` 0.2.4 (la de `uv.lock`), `ModelSettings` deja `temperature` y `top_p` en `None` y no los envía. No hay que tocar nada más.
+
+**Cómo se ha comprobado.** Con el entorno de `uv.lock` (`openai` 1.98.0, `openai-agents` 0.2.4), el agente que crea `create_security_agent` (sin el servidor de Semgrep y con una herramienta de prueba) contra un servidor falso local: la petición va a `/v1/responses` con `model: "gpt-6-luna"`, la herramienta, el esquema de `SecurityReport` y sin `temperature` ni `top_p`, y la respuesta se convierte en un `SecurityReport`. **No se ha probado con una llamada real a OpenAI**, porque no tenemos clave: que el análisis con `gpt-6-luna` dé los mismos resultados que en el vídeo no está comprobado.
+
 ## Lo que puede verse distinto al vídeo
 
 - La lista de `args` de `mcp_servers.py` es más larga (cuatro líneas más).
+- El modelo del agente es `gpt-6-luna` en lugar de `gpt-4.1-mini`. Razona antes de responder, así que el análisis puede tardar más y el informe salir distinto; no lo hemos medido.
 - El número de hallazgos de Semgrep puede no coincidir con el del vídeo: las reglas de `config: "auto"` se descargan del registro de Semgrep y cambian con el tiempo.
 
 ## Lo que no se ha ejecutado
